@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>2 Player Dice Roller</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f0f0;
+      margin-top: 50px;
+    }
+    .players {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 30px 0;
+    }
+    .player {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 150px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .dice {
+      font-size: 60px;
+      margin: 10px 0;
+    }
+    .score {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    button {
+      font-size: 18px;
+      padding: 12px 24px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+    }
+    button:hover { background: #0056b3; }
+    .active { border: 3px solid #28a745; }
+  </style>
+</head>
+<body>
+  <h1>2 Player Dice Game</h1>
+  <p id="turn">Player 1's turn</p>
+
+  <div class="players">
+    <div id="p1" class="player active">
+      <h2>Player 1</h2>
+      <div class="dice" id="dice1">🎲</div>
+      <div class="score">Score: <span id="score1">0</span></div>
+    </div>
+    
+    <div id="p2" class="player">
+      <h2>Player 2</h2>
+      <div class="dice" id="dice2">🎲</div>
+      <div class="score">Score: <span id="score2">0</span></div>
+    </div>
+  </div>
+
+  <button onclick="roll()">Roll Dice</button>
+  <button onclick="reset()">Reset Game</button>
+
+  <script>
+    let currentPlayer = 1;
+    let scores = [0, 0];
+    const diceFaces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+
+    function roll() {
+      const roll = Math.floor(Math.random() * 6) + 1;
+      document.getElementById('dice' + currentPlayer).innerText = diceFaces[roll - 1];
+      
+      scores[currentPlayer - 1] += roll;
+      document.getElementById('score' + currentPlayer).innerText = scores[currentPlayer - 1];
+      
+      // Switch player
+      document.getElementById('p' + currentPlayer).classList.remove('active');
+      currentPlayer = currentPlayer === 1 ? 2 : 1;
+      document.getElementById('p' + currentPlayer).classList.add('active');
+      document.getElementById('turn').innerText = `Player ${currentPlayer}'s turn`;
+    }
+
+    function reset() {
+      scores = [0, 0];
+      currentPlayer = 1;
+      document.getElementById('score1').innerText = 0;
+      document.getElementById('score2').innerText = 0;
+      document.getElementById('dice1').innerText = '🎲';
+      document.getElementById('dice2').innerText = '🎲';
+      document.getElementById('p1').classList.add('active');
+      document.getElementById('p2').classList.remove('active');
+      document.getElementById('turn').innerText = "Player 1's turn";
+    }
+  </script>
+</body>
+  </html>
